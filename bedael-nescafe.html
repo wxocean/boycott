@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بدائل النسكافيه — قاطع واستمتع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0D0D0D;
+    --surface: #141414;
+    --surface2: #1C1C1C;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F5EDD8;
+    --text: #F0EAD8;
+    --text-muted: #7A7268;
+    --red: #C0392B;
+    --green: #2ECC71;
+    --border: rgba(201,168,76,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  .coffee-bg {
+    position: absolute;
+    font-size: 18rem;
+    opacity: 0.025;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    user-select: none;
+    pointer-events: none;
+    filter: blur(2px);
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--cream);
+    animation: fadeDown 0.8s 0.15s ease both;
+    position: relative;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 1.5rem auto 0;
+    font-weight: 300;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    margin-top: 2.5rem;
+    background: var(--gold);
+    color: #0D0D0D;
+    padding: 14px 36px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    animation: fadeDown 0.8s 0.45s ease both;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    animation: fadeDown 1s 0.8s ease both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* WHY SECTION */
+  .why-section {
+    padding: 5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .why-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(192,57,43,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .ban-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(192,57,43,0.1);
+    border: 1px solid rgba(192,57,43,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .why-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .why-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .why-card a {
+    color: var(--gold);
+    font-size: 0.82rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 0.75rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .why-card a:hover { opacity: 1; }
+
+  /* ALTERNATIVES SECTION */
+  .alt-section {
+    padding: 3rem 2rem 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .alt-section > .section-label { margin-bottom: 0.5rem; }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 3rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.75rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: radial-gradient(circle at 30% 30%, rgba(201,168,76,0.04), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .card:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-4px);
+    background: var(--surface2);
+  }
+
+  .card:hover::after { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1.2rem;
+  }
+
+  .avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .avatar.green  { background: rgba(46,204,113,0.12); color: #2ECC71; border: 1px solid rgba(46,204,113,0.2); }
+  .avatar.gold   { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+  .avatar.blue   { background: rgba(52,152,219,0.12); color: #3498DB; border: 1px solid rgba(52,152,219,0.2); }
+  .avatar.orange { background: rgba(230,126,34,0.12); color: #E67E22; border: 1px solid rgba(230,126,34,0.2); }
+  .avatar.teal   { background: rgba(26,188,156,0.12); color: #1ABC9C; border: 1px solid rgba(26,188,156,0.2); }
+  .avatar.pink   { background: rgba(155,89,182,0.12); color: #9B59B6; border: 1px solid rgba(155,89,182,0.2); }
+
+  .card-title { font-size: 1.1rem; font-weight: 700; color: var(--cream); }
+  .card-subtitle { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+
+  .tag.available {
+    background: rgba(46,204,113,0.1);
+    color: #2ECC71;
+    border: 1px solid rgba(46,204,113,0.2);
+  }
+
+  .origin {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* FEATURED CARD */
+  .card.featured {
+    border-color: rgba(201,168,76,0.4);
+    background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, var(--surface) 50%);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    background: var(--gold);
+    color: #0D0D0D;
+    font-size: 0.68rem;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  /* BANNER */
+  .info-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-top: 3rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .info-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .info-banner p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .info-banner strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 2rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .why-card { grid-template-columns: 1fr; text-align: center; }
+    .ban-icon { margin: 0 auto; }
+    .grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header>
+  <div class="coffee-bg">☕</div>
+  <div class="badge">حملة المقاطعة</div>
+  <h1 class="hero-title">بدّل قهوتك<br><span>واقطع دعمك</span></h1>
+  <p class="hero-sub">قائمة بدائل النسكافيه المتاحة في عُمان والبريمي — كلها بعيدة عن شركة نستله ودعمها للاحتلال</p>
+  <a href="#alternatives" class="hero-cta">اكتشف البدائل ←</a>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>مرر لأسفل</span>
+  </div>
+</header>
+
+<!-- WHY BOYCOTT -->
+<section class="why-section fade-in">
+  <p class="section-label">لماذا نقاطع؟</p>
+  <div class="why-card">
+    <div class="ban-icon">🚫</div>
+    <div>
+      <h3>نسكافيه = نستله = احتلال</h3>
+      <p>شركة نستله تمتلك <strong style="color:var(--cream)">50.1%</strong> من شركة أوسم للصناعات الغذائية الإسرائيلية، وتستثمر في القطاع التكنولوجي للاحتلال. كل كوب تشتريه يُموّل هذا الارتباط.</p>
+      <a href="https://www.just-food.com/news/israel-nestle-to-up-stake-in-osem/" target="_blank">المصدر: just-food.com ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ALTERNATIVES -->
+<section class="alt-section fade-in" id="alternatives">
+  <p class="section-label">البدائل المتاحة</p>
+  <h2 class="section-title">٦ بدائل ممتازة</h2>
+  <p class="section-sub">كلها متوفرة في عُمان والبريمي — مؤكدة من موقع albadeel.org</p>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <div class="card featured fade-in">
+      <div class="featured-badge">الأوسع انتشاراً ★</div>
+      <div class="card-header" style="margin-top:1.2rem">
+        <div class="avatar green">AC</div>
+        <div>
+          <div class="card-title">علي كافيه</div>
+          <div class="card-subtitle">Alicafé Arabia</div>
+        </div>
+      </div>
+      <p class="card-desc">قهوة فورية ماليزية الأصل، طعمها قريب جداً من النسكافيه. الأسهل إيجاداً في محلات البريمي الصغيرة والكبيرة. لا أي ارتباط بنستله.</p>
+      <div class="card-footer">
+        <span class="tag available">✓ متوفرة في عمان</span>
+        <span class="origin">🇲🇾 ماليزيا</span>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="avatar gold">KL</div>
+        <div>
+          <div class="card-title">كلاسنو</div>
+          <div class="card-subtitle">KLASSNO</div>
+        </div>
+      </div>
+      <p class="card-desc">قهوة فورية سنغافورية متكاملة، متوفرة بنكهات متعددة. بديل عملي ممتاز للنسكافيه الفوري ٣ في ١.</p>
+      <div class="card-footer">
+        <span class="tag available">✓ متوفرة في عمان</span>
+        <span class="origin">🇸🇬 سنغافورة</span>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="avatar orange">بع</div>
+        <div>
+          <div class="card-title">بن العميد</div>
+          <div class="card-subtitle">Al Ameed Coffee</div>
+        </div>
+      </div>
+      <p class="card-desc">بن عربي خليجي أصيل، منتج كويتي 100%. لا أي ارتباط بشركات داعمة للاحتلال. نكهة غنية ومميزة.</p>
+      <div class="card-footer">
+        <span class="tag available">✓ متوفرة في عمان</span>
+        <span class="origin">🇰🇼 الكويت</span>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="avatar blue">نج</div>
+        <div>
+          <div class="card-title">بن نجار</div>
+          <div class="card-subtitle">Café Najjar</div>
+        </div>
+      </div>
+      <p class="card-desc">قهوة لبنانية عريقة ذات تاريخ طويل، شهيرة في العالم العربي. لا صلة لها بنستله أو أي كيان داعم للاحتلال.</p>
+      <div class="card-footer">
+        <span class="tag available">✓ متوفرة في عمان</span>
+        <span class="origin">🇱🇧 لبنان</span>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="avatar teal">مع</div>
+        <div>
+          <div class="card-title">بن معروف</div>
+          <div class="card-subtitle">Marouf Coffee</div>
+        </div>
+      </div>
+      <p class="card-desc">بن أردني مستقل بجودة عالية، منتج عربي خالص لا ارتباط له بأي شركة متورطة مع الاحتلال.</p>
+      <div class="card-footer">
+        <span class="tag available">✓ متوفرة في عمان</span>
+        <span class="origin">🇯🇴 الأردن</span>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="avatar pink">أع</div>
+        <div>
+          <div class="card-title">أبو عوف</div>
+          <div class="card-subtitle">Abu Auf</div>
+        </div>
+      </div>
+      <p class="card-desc">علامة مصرية متخصصة في القهوة المطحونة والفورية، جودة عالية وطعم أصيل. مدرجة صراحةً ضمن بدائل عمان.</p>
+      <div class="card-footer">
+        <span class="tag available">✓ متوفرة في عمان</span>
+        <span class="origin">🇪🇬 مصر</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INFO BANNER -->
+  <div class="info-banner fade-in">
+    <div class="info-icon">📍</div>
+    <p>
+      <strong>للبريمي تحديداً:</strong> علي كافيه وكلاسنو الأوسع انتشاراً في المحلات الصغيرة. لولو هايبر ماركت عادةً يحتوي على معظم هذه الأصناف. تأكد من تصفح رف القهوة الفورية بدقة — بعض الأصناف قد تكون في قسم المستوردات.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>المصدر: <a href="https://albadeel.org/نسكافيه-nescafe/" target="_blank">albadeel.org</a> · جميع البيانات مبنية على معلومات موثقة عن ملكية الشركات</p>
+  <p style="margin-top:8px;font-size:0.75rem;opacity:0.5">قاطع واستمتع — كوبك فرق ☕</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
